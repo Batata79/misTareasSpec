@@ -8,6 +8,16 @@
 
 **Input**: User description: "Implementar la aplicación misTareas según el PRD-001 v.3: un gestor personal de tareas que permite crear, modificar, eliminar y cambiar el estado de tareas (Pendiente, En Proceso, Cumplida), clasificarlas por urgencia (Baja, Media, Alta), asignarles fecha de necesidad, registrar observaciones y tiempo estimado de resolución de forma opcional, y persistir todo en Local Storage. Incluye una pantalla de bienvenida con 'Ver mi día', 'Ver Todas las Tareas' y 'Ver Cumplidas', contadores por estado, y validación de campos obligatorios (descripción y fecha de necesidad)."
 
+## Clarifications
+
+### Session 2026-07-20
+
+- Q: Dentro de "Ver mi día" / "Ver Todas las Tareas", cuando dos tareas
+  comparten el mismo estado y la misma urgencia, ¿cuál es el criterio de
+  desempate? → A: Por fecha de necesidad (más próxima/antigua primero).
+- Q: ¿En qué orden se muestran las tareas en "Ver Cumplidas"? → A: Por
+  fecha de necesidad, de la más reciente a la más antigua.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Registrar y consultar una tarea (Priority: P1)
@@ -78,8 +88,10 @@ tareas.
    selecciona "Ver Todas las Tareas", **Then** se listan todas las tareas en
    estado Pendiente o En Proceso sin filtrar por fecha, con el mismo
    agrupamiento y orden que "Ver mi día".
-4. **Given** tareas en estado Cumplida, **When** el usuario selecciona "Ver
-   Cumplidas", **Then** se listan únicamente esas tareas.
+4. **Given** tareas en estado Cumplida con distintas fechas de necesidad,
+   **When** el usuario selecciona "Ver Cumplidas", **Then** se listan
+   únicamente esas tareas, ordenadas de la fecha de necesidad más reciente a
+   la más antigua.
 5. **Given** cualquiera de los tres listados, **When** el usuario lo
    visualiza, **Then** cada tarea muestra únicamente descripción, estado,
    urgencia y fecha de necesidad.
@@ -202,12 +214,15 @@ puede eliminarse, sin depender de las vistas de US2.
 - **FR-024**: El acceso "Ver mi día" MUST mostrar las tareas en estado
   Pendiente o En Proceso cuya fecha de necesidad sea la fecha actual,
   agrupadas por estado (Pendiente antes que En Proceso) y, dentro de cada
-  estado, ordenadas por urgencia de Alta a Baja.
+  estado, ordenadas por urgencia de Alta a Baja; a igual estado y urgencia,
+  ordenadas por fecha de necesidad de la más próxima a la más lejana.
 - **FR-025**: El acceso "Ver Todas las Tareas" MUST mostrar todas las tareas
   en estado Pendiente o En Proceso, sin filtrar por fecha de necesidad, con
-  el mismo agrupamiento y orden que "Ver mi día".
+  el mismo agrupamiento y orden que "Ver mi día" (incluyendo el desempate
+  por fecha de necesidad).
 - **FR-026**: El acceso "Ver Cumplidas" MUST mostrar todas las tareas en
-  estado Cumplida.
+  estado Cumplida, ordenadas por fecha de necesidad de la más reciente a la
+  más antigua.
 - **FR-027**: Cada listado ("Ver mi día", "Ver Todas las Tareas", "Ver
   Cumplidas") MUST mostrar de cada tarea únicamente su descripción, estado,
   urgencia y fecha de necesidad.
