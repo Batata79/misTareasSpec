@@ -30,3 +30,20 @@ export function compareIsoDates(a, b) {
   if (a > b) return 1;
   return 0;
 }
+
+export function createTask(datos) {
+  const validacion = validateTaskFields(datos);
+  if (!validacion.ok) return validacion;
+
+  const tarea = {
+    id: crypto.randomUUID(),
+    descripcion: datos.descripcion.trim(),
+    fechaNecesidad: datos.fechaNecesidad,
+    urgencia: datos.urgencia,
+    estado: "Pendiente",
+    observaciones: typeof datos.observaciones === "string" ? datos.observaciones.trim() : "",
+    tiempoEstimado: typeof datos.tiempoEstimado === "string" ? datos.tiempoEstimado.trim() : "",
+  };
+
+  return { ok: true, tarea };
+}

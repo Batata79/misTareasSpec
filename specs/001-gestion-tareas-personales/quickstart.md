@@ -21,8 +21,13 @@
 ## Ejecutar las pruebas unitarias
 
 ```bash
-node --test tests/unit
+node --test
 ```
+
+(Se ejecuta sin argumentos: en este entorno, pasarle explícitamente la
+carpeta `tests/unit` como argumento falla con `MODULE_NOT_FOUND`. Sin
+argumentos, `node --test` descubre automáticamente los archivos
+`*.test.js` del proyecto.)
 
 Cubre las funciones puras de `taskService.js` (validación, transiciones de
 estado, ordenamiento) — ver `contracts/task-service.contract.md`.

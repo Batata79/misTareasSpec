@@ -60,12 +60,12 @@ Proyecto único (frontend-only, sin backend), según `plan.md § Project Structu
 
 ### Implementation for User Story 1
 
-- [ ] T007 [P] [US1] Implementar `createTask(datos)` en `js/taskService.js`: usa `validateTaskFields`, genera `id` con `crypto.randomUUID()` y fija `estado: "Pendiente"` (FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-022; contracts/task-service.contract.md)
-- [ ] T008 [P] [US1] Implementar `renderTaskList(tareas)` en `js/views/taskListView.js`: agrupa por estado y muestra descripción/estado/urgencia/fecha de necesidad de cada tarea (FR-007, FR-008, FR-009, FR-019 parcial, FR-027)
-- [ ] T009 [P] [US1] Implementar `showTaskDetail(tarea)` (solo lectura) en `js/views/taskDetailView.js`, mostrando todos los campos incluyendo observaciones y tiempo estimado si existen (FR-019)
-- [ ] T010 [US1] En `js/app.js`, conectar el formulario de "nueva tarea": al enviar, llamar a `taskService.createTask`, guardar con `taskStore.saveTasks` si es válido, o mostrar el mensaje de error de `validateTaskFields` si falla (FR-022; depende de T007, T008)
-- [ ] T011 [US1] En `js/app.js`, conectar la selección de una tarea desde el listado para abrir `taskDetailView.showTaskDetail` (depende de T009, T010)
-- [ ] T012 [P] [US1] Escribir pruebas unitarias de `createTask`/`validateTaskFields` en `tests/unit/taskService.test.js` (caso válido, sin descripción, sin fecha de necesidad, con/sin campos opcionales)
+- [X] T007 [P] [US1] Implementar `createTask(datos)` en `js/taskService.js`: usa `validateTaskFields`, genera `id` con `crypto.randomUUID()` y fija `estado: "Pendiente"` (FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-022; contracts/task-service.contract.md)
+- [X] T008 [P] [US1] Implementar `renderTaskList(tareas)` en `js/views/taskListView.js`: agrupa por estado y muestra descripción/estado/urgencia/fecha de necesidad de cada tarea (FR-007, FR-008, FR-009, FR-019 parcial, FR-027)
+- [X] T009 [P] [US1] Implementar `showTaskDetail(tarea)` (solo lectura) en `js/views/taskDetailView.js`, mostrando todos los campos incluyendo observaciones y tiempo estimado si existen (FR-019)
+- [X] T010 [US1] En `js/app.js`, conectar el formulario de "nueva tarea": al enviar, llamar a `taskService.createTask`, guardar con `taskStore.saveTasks` si es válido, o mostrar el mensaje de error de `validateTaskFields` si falla (FR-022; depende de T007, T008)
+- [X] T011 [US1] En `js/app.js`, conectar la selección de una tarea desde el listado para abrir `taskDetailView.showTaskDetail` (depende de T009, T010)
+- [X] T012 [P] [US1] Escribir pruebas unitarias de `createTask`/`validateTaskFields` en `tests/unit/taskService.test.js` (caso válido, sin descripción, sin fecha de necesidad, con/sin campos opcionales)
 
 **Checkpoint**: User Story 1 funcional y probable de forma independiente (crear y consultar una tarea).
 
@@ -172,7 +172,7 @@ Task: "Pruebas unitarias de createTask/validateTaskFields en tests/unit/taskServ
 1. Completar Phase 1: Setup
 2. Completar Phase 2: Foundational (bloqueante)
 3. Completar Phase 3: User Story 1
-4. **Validar**: correr `node --test tests/unit` y la sección "US1" de `quickstart.md`
+4. **Validar**: correr `node --test` y la sección "US1" de `quickstart.md`
 5. Ya hay una app usable: crear y ver tareas, persistidas en Local Storage
 
 ### Incremental Delivery
