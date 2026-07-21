@@ -1,6 +1,26 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateTaskFields, createTask } from "../../js/taskService.js";
+import {
+  validateTaskFields,
+  createTask,
+  getMyDayTasks,
+  getAllOpenTasks,
+  getCompletedTasks,
+  getWelcomeCounts,
+} from "../../js/taskService.js";
+
+function tarea(overrides) {
+  return {
+    id: overrides.id ?? crypto.randomUUID(),
+    descripcion: "Tarea de prueba",
+    fechaNecesidad: "2026-07-21",
+    urgencia: "Media",
+    estado: "Pendiente",
+    observaciones: "",
+    tiempoEstimado: "",
+    ...overrides,
+  };
+}
 
 test("validateTaskFields rechaza descripción vacía", () => {
   const resultado = validateTaskFields({ descripcion: "  ", fechaNecesidad: "2026-07-22" });
@@ -61,4 +81,62 @@ test("createTask rechaza datos sin fecha de necesidad", () => {
   const resultado = createTask({ descripcion: "Pagar factura", urgencia: "Baja" });
   assert.equal(resultado.ok, false);
   assert.match(resultado.error, /fecha de necesidad/i);
+});
+
+test("getMyDayTasks solo incluye Pendiente/En Proceso con fecha de necesidad de hoy", () => {
+  const hoy = "2026-07-21";
+  const tareas = [
+    tarea({ id: "a", estado: "Pendiente", fechaNecesidad: hoy }),
+    tarea({ id: "b", estado: "En Proceso", fechaNecesidad: hoy }),
+    tarea({ id: "c", estado: "Cumplida", fechaNecesidad: hoy }),
+    tarea({ id: "d", estado: "Pendiente", fechaNecesidad: "2026-07-22" }),
+  ];
+
+  const resultado = getMyDayTasks(tareas, hoy).map((t) => t.id);
+  assert.deepEqual(resultado, ["a", "b"]);
+});
+
+test("getMyDayTasks agrupa Pendiente antes que En Proceso y ordena por urgencia Alta a Baja", () => {
+  const hoy = "2026-07-21";
+  const tareas = [
+    tarea({ id: "enProceso-baja", estado: "En Proceso", urgencia: "Baja", fechaNecesidad: hoy }),
+    tarea({ id: "pendiente-baja", estado: "Pendiente", urgencia: "Baja", fechaNecesidad: hoy }),
+    tarea({ id: "pendiente-alta", estado: "Pendiente", urgencia: "Alta", fechaNecesidad: hoy }),
+  ];
+
+  const resultado = getMyDayTasks(tareas, hoy).map((t) => t.id);
+  assert.deepEqual(resultado, ["pendiente-alta", "pendiente-baja", "enProceso-baja"]);
+});
+
+test("getAllOpenTasks no filtra por fecha y desempata por fecha de necesidad más próxima primero", () => {
+  const tareas = [
+    tarea({ id: "lejana", estado: "Pendiente", urgencia: "Alta", fechaNecesidad: "2026-08-01" }),
+    tarea({ id: "cercana", estado: "Pendiente", urgencia: "Alta", fechaNecesidad: "2026-07-22" }),
+    tarea({ id: "cumplida", estado: "Cumplida", fechaNecesidad: "2026-07-20" }),
+  ];
+
+  const resultado = getAllOpenTasks(tareas).map((t) => t.id);
+  assert.deepEqual(resultado, ["cercana", "lejana"]);
+});
+
+test("getCompletedTasks solo incluye Cumplida, ordenadas de más reciente a más antigua", () => {
+  const tareas = [
+    tarea({ id: "vieja", estado: "Cumplida", fechaNecesidad: "2026-07-01" }),
+    tarea({ id: "nueva", estado: "Cumplida", fechaNecesidad: "2026-07-20" }),
+    tarea({ id: "pendiente", estado: "Pendiente", fechaNecesidad: "2026-07-25" }),
+  ];
+
+  const resultado = getCompletedTasks(tareas).map((t) => t.id);
+  assert.deepEqual(resultado, ["nueva", "vieja"]);
+});
+
+test("getWelcomeCounts cuenta correctamente cada estado", () => {
+  const tareas = [
+    tarea({ estado: "Pendiente" }),
+    tarea({ estado: "Pendiente" }),
+    tarea({ estado: "En Proceso" }),
+    tarea({ estado: "Cumplida" }),
+  ];
+
+  assert.deepEqual(getWelcomeCounts(tareas), { pendientes: 2, enProceso: 1, cumplidas: 1 });
 });

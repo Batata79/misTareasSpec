@@ -1,13 +1,30 @@
 import { loadTasks, saveTasks } from "./taskStore.js";
-import { createTask } from "./taskService.js";
+import {
+  createTask,
+  getTodayIso,
+  getMyDayTasks,
+  getAllOpenTasks,
+  getCompletedTasks,
+  getWelcomeCounts,
+} from "./taskService.js";
 import { renderTaskList } from "./views/taskListView.js";
 import { renderTaskDetail } from "./views/taskDetailView.js";
+import { renderWelcome } from "./views/welcomeView.js";
 
 const state = {
   tareas: loadTasks(),
+  vista: "welcome",
 };
 
 const app = document.getElementById("app");
+
+const welcomeContainer = document.createElement("div");
+welcomeContainer.className = "welcome-container";
+
+const backButton = document.createElement("button");
+backButton.type = "button";
+backButton.textContent = "← Volver";
+backButton.addEventListener("click", () => navigate("welcome"));
 
 const form = document.createElement("form");
 form.setAttribute("aria-label", "Nueva tarea");
@@ -48,12 +65,45 @@ const detailContainer = document.createElement("div");
 detailContainer.className = "task-detail-container";
 detailContainer.hidden = true;
 
-app.append(form, listContainer, detailContainer);
+app.append(welcomeContainer, backButton, form, listContainer, detailContainer);
 
 const errorEl = form.querySelector(".form-error");
 
-function renderList() {
-  renderTaskList(listContainer, state.tareas, openDetail);
+const TITULO_POR_VISTA = {
+  "mi-dia": "Ver mi día",
+  todas: "Ver Todas las Tareas",
+  cumplidas: "Ver Cumplidas",
+};
+
+function tareasParaVista(vista) {
+  if (vista === "mi-dia") return getMyDayTasks(state.tareas, getTodayIso());
+  if (vista === "todas") return getAllOpenTasks(state.tareas);
+  return getCompletedTasks(state.tareas);
+}
+
+function render() {
+  const enBienvenida = state.vista === "welcome";
+
+  welcomeContainer.hidden = !enBienvenida;
+  backButton.hidden = enBienvenida;
+  listContainer.hidden = enBienvenida;
+  form.hidden = enBienvenida || state.vista === "cumplidas";
+
+  if (enBienvenida) {
+    renderWelcome(welcomeContainer, {
+      hoyIso: getTodayIso(),
+      counts: getWelcomeCounts(state.tareas),
+      onNavigate: navigate,
+    });
+    return;
+  }
+
+  renderTaskList(listContainer, tareasParaVista(state.vista), openDetail, TITULO_POR_VISTA[state.vista]);
+}
+
+function navigate(vista) {
+  state.vista = vista;
+  render();
 }
 
 function openDetail(id) {
@@ -83,7 +133,7 @@ form.addEventListener("submit", (event) => {
   state.tareas.push(resultado.tarea);
   saveTasks(state.tareas);
   form.reset();
-  renderList();
+  render();
 });
 
-renderList();
+render();

@@ -79,11 +79,11 @@ Proyecto único (frontend-only, sin backend), según `plan.md § Project Structu
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] Implementar en `js/taskService.js` las funciones `getMyDayTasks(tareas, hoyIso)`, `getAllOpenTasks(tareas)`, `getCompletedTasks(tareas)` y `getWelcomeCounts(tareas)`, con el agrupamiento, orden por urgencia, desempate por fecha de necesidad y orden de "Ver Cumplidas" definidos en data-model.md § Reglas de derivación (FR-020, FR-024, FR-025, FR-026; spec.md § Clarifications)
-- [ ] T014 [P] [US2] Implementar `js/views/welcomeView.js`: título "Tus tareas del día", fecha actual, los tres accesos y los contadores por estado (FR-023; depende de T013 para los contadores)
-- [ ] T015 [P] [US2] Extender `js/views/taskListView.js` para renderizar cada uno de los tres listados nombrados, mostrando únicamente descripción/estado/urgencia/fecha de necesidad (FR-027; depende de T013)
-- [ ] T016 [US2] En `js/app.js`, conectar la navegación entre la pantalla de bienvenida y cada listado, y recalcular los contadores tras cualquier alta/baja/cambio de tarea (FR-020; depende de T014, T015)
-- [ ] T017 [P] [US2] Escribir pruebas unitarias de `getMyDayTasks`/`getAllOpenTasks`/`getCompletedTasks`/`getWelcomeCounts` en `tests/unit/taskService.test.js` (desempate por fecha de necesidad, orden de "Ver Cumplidas", conteos)
+- [X] T013 [US2] Implementar en `js/taskService.js` las funciones `getMyDayTasks(tareas, hoyIso)`, `getAllOpenTasks(tareas)`, `getCompletedTasks(tareas)` y `getWelcomeCounts(tareas)`, con el agrupamiento, orden por urgencia, desempate por fecha de necesidad y orden de "Ver Cumplidas" definidos en data-model.md § Reglas de derivación (FR-020, FR-024, FR-025, FR-026; spec.md § Clarifications)
+- [X] T014 [P] [US2] Implementar `js/views/welcomeView.js`: título "Tus tareas del día", fecha actual, los tres accesos y los contadores por estado (FR-023; depende de T013 para los contadores)
+- [X] T015 [P] [US2] Extender `js/views/taskListView.js` para renderizar cada uno de los tres listados nombrados, mostrando únicamente descripción/estado/urgencia/fecha de necesidad (FR-027; depende de T013)
+- [X] T016 [US2] En `js/app.js`, conectar la navegación entre la pantalla de bienvenida y cada listado, y recalcular los contadores tras cualquier alta/baja/cambio de tarea (FR-020; depende de T014, T015)
+- [X] T017 [P] [US2] Escribir pruebas unitarias de `getMyDayTasks`/`getAllOpenTasks`/`getCompletedTasks`/`getWelcomeCounts` en `tests/unit/taskService.test.js` (desempate por fecha de necesidad, orden de "Ver Cumplidas", conteos)
 
 **Checkpoint**: User Stories 1 y 2 funcionando juntas de forma independiente.
 

@@ -6,8 +6,14 @@ const SECCION_POR_ESTADO = {
 
 const ESTADOS_ORDEN = ["Pendiente", "En Proceso", "Cumplida"];
 
-export function renderTaskList(container, tareas, onSelect) {
+export function renderTaskList(container, tareas, onSelect, tituloVista) {
   container.innerHTML = "";
+
+  if (tituloVista) {
+    const heading = document.createElement("h2");
+    heading.textContent = tituloVista;
+    container.appendChild(heading);
+  }
 
   for (const estado of ESTADOS_ORDEN) {
     const tareasDelEstado = tareas.filter((tarea) => tarea.estado === estado);

@@ -47,3 +47,43 @@ export function createTask(datos) {
 
   return { ok: true, tarea };
 }
+
+const ESTADO_ABIERTO_ORDEN = { Pendiente: 0, "En Proceso": 1 };
+const URGENCIA_ORDEN = { Alta: 0, Media: 1, Baja: 2 };
+
+function esTareaAbierta(tarea) {
+  return tarea.estado === "Pendiente" || tarea.estado === "En Proceso";
+}
+
+function ordenarTareasAbiertas(tareas) {
+  return [...tareas].sort((a, b) => {
+    const estadoDiff = ESTADO_ABIERTO_ORDEN[a.estado] - ESTADO_ABIERTO_ORDEN[b.estado];
+    if (estadoDiff !== 0) return estadoDiff;
+    const urgenciaDiff = URGENCIA_ORDEN[a.urgencia] - URGENCIA_ORDEN[b.urgencia];
+    if (urgenciaDiff !== 0) return urgenciaDiff;
+    return compareIsoDates(a.fechaNecesidad, b.fechaNecesidad);
+  });
+}
+
+export function getMyDayTasks(tareas, hoyIso) {
+  const deHoy = tareas.filter((tarea) => esTareaAbierta(tarea) && tarea.fechaNecesidad === hoyIso);
+  return ordenarTareasAbiertas(deHoy);
+}
+
+export function getAllOpenTasks(tareas) {
+  return ordenarTareasAbiertas(tareas.filter(esTareaAbierta));
+}
+
+export function getCompletedTasks(tareas) {
+  return tareas
+    .filter((tarea) => tarea.estado === "Cumplida")
+    .sort((a, b) => compareIsoDates(b.fechaNecesidad, a.fechaNecesidad));
+}
+
+export function getWelcomeCounts(tareas) {
+  return {
+    pendientes: tareas.filter((tarea) => tarea.estado === "Pendiente").length,
+    enProceso: tareas.filter((tarea) => tarea.estado === "En Proceso").length,
+    cumplidas: tareas.filter((tarea) => tarea.estado === "Cumplida").length,
+  };
+}
