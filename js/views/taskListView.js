@@ -15,9 +15,12 @@ export function renderTaskList(container, tareas, onSelect, tituloVista) {
     container.appendChild(heading);
   }
 
+  let seccionesRenderizadas = 0;
+
   for (const estado of ESTADOS_ORDEN) {
     const tareasDelEstado = tareas.filter((tarea) => tarea.estado === estado);
     if (tareasDelEstado.length === 0) continue;
+    seccionesRenderizadas += 1;
 
     const section = document.createElement("section");
     section.className = "task-section";
@@ -42,5 +45,12 @@ export function renderTaskList(container, tareas, onSelect, tituloVista) {
     }
     section.appendChild(list);
     container.appendChild(section);
+  }
+
+  if (seccionesRenderizadas === 0) {
+    const empty = document.createElement("p");
+    empty.className = "task-list-empty";
+    empty.textContent = "No hay tareas para mostrar en este listado.";
+    container.appendChild(empty);
   }
 }

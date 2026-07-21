@@ -10,6 +10,7 @@ body {
   font-family: system-ui, sans-serif;
   color: #1a1a1a;
   background: #fafafa;
+  line-height: 1.4;
 }
 
 button,
@@ -19,9 +20,112 @@ textarea {
   font: inherit;
 }
 
-/* Layout base, mobile-first */
+/* Layout base, mobile-first (funciona desde 360px de ancho) */
 #app {
   max-width: 640px;
   margin: 0 auto;
   padding: 1rem;
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+form input,
+form select,
+form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+}
+
+form textarea {
+  min-height: 4rem;
+  resize: vertical;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  margin: 0.25rem 0.25rem 0.25rem 0;
+  cursor: pointer;
+}
+
+.form-error {
+  color: #b00020;
+  font-weight: bold;
+}
+
+/* Pantalla de bienvenida */
+.welcome-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.welcome-nav button {
+  width: 100%;
+  margin: 0;
+}
+
+.welcome-counts {
+  font-weight: bold;
+}
+
+/* Listados */
+.task-section {
+  margin-bottom: 1.5rem;
+}
+
+.task-section ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-section li {
+  padding: 0.6rem 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 0.4rem;
+  cursor: pointer;
+}
+
+.task-section li:hover,
+.task-section li:focus {
+  background: #eef4ff;
+  outline: none;
+}
+
+.task-list-empty {
+  color: #555;
+  font-style: italic;
+}
+
+/* Detalle de tarea */
+.task-detail {
+  border-top: 2px solid #333;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.task-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+/* A partir de pantallas más anchas, aprovechar el espacio extra */
+@media (min-width: 480px) {
+  .welcome-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .welcome-nav button {
+    width: auto;
+    flex: 1 1 auto;
+  }
 }

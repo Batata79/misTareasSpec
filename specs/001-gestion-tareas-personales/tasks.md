@@ -110,10 +110,10 @@ Proyecto único (frontend-only, sin backend), según `plan.md § Project Structu
 
 **Purpose**: Mejoras que afectan a más de una historia de usuario
 
-- [ ] T022 [P] Afinar estilos responsive en `css/styles.css` para pantalla de bienvenida, listados y modal de detalle a partir de 360px de ancho (Constitución §VIII)
-- [ ] T023 [P] Agregar mensaje de estado vacío cuando una sección/listado no tiene tareas, en `js/views/taskListView.js` (spec.md § Edge Cases)
-- [ ] T024 Ejecutar la validación manual completa de `quickstart.md` (las 3 historias de usuario, persistencia entre sesiones, y compatibilidad a 360px) y corregir lo que falle
-- [ ] T025 [P] Pasada de limpieza: confirmar que los nombres de función coinciden con AGENTS.md (`createTask`, `updateTask`, `deleteTask`, `changeTaskStatus`, `loadTasks`, `saveTasks`) y eliminar código muerto en `js/`
+- [X] T022 [P] Afinar estilos responsive en `css/styles.css` para pantalla de bienvenida, listados y modal de detalle a partir de 360px de ancho (Constitución §VIII)
+- [X] T023 [P] Agregar mensaje de estado vacío cuando una sección/listado no tiene tareas, en `js/views/taskListView.js` (spec.md § Edge Cases)
+- [X] T024 Ejecutar la validación manual completa de `quickstart.md` (las 3 historias de usuario, persistencia entre sesiones, y compatibilidad a 360px) y corregir lo que falle
+- [X] T025 [P] Pasada de limpieza: confirmar que los nombres de función coinciden con AGENTS.md (`createTask`, `updateTask`, `deleteTask`, `changeTaskStatus`, `loadTasks`, `saveTasks`) y eliminar código muerto en `js/`
 
 ---
 
