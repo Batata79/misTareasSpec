@@ -42,7 +42,8 @@ que ambas puedan implementarse y probarse de forma independiente.
   campo editable (`descripcion`, `fechaNecesidad`, `urgencia`,
   `observaciones`, `tiempoEstimado`) (FR-013..FR-017).
 - **Output**: `{ ok: true, tarea: Tarea }` o `{ ok: false, error: string }`
-  si el resultado deja de cumplir las validaciones obligatorias (FR-022).
+  si el resultado deja de cumplir las validaciones obligatorias (FR-022) o si
+  `id` no corresponde a ninguna tarea existente.
 - **Contrato**: no permite cambiar `id` ni `estado` (el estado se cambia
   exclusivamente vía `changeTaskStatus`).
 
@@ -51,15 +52,17 @@ que ambas puedan implementarse y probarse de forma independiente.
 - **Input**: `id` de tarea existente, `nuevoEstado` en
   `["Pendiente", "En Proceso", "Cumplida"]`.
 - **Output**: `{ ok: true, tarea: Tarea }` o `{ ok: false, error: string }`
-  si la transición no está permitida (data-model.md § Transiciones).
+  si la transición no está permitida (data-model.md § Transiciones) o si
+  `id` no corresponde a ninguna tarea existente.
 - **Transiciones permitidas**: Pendiente→En Proceso, Pendiente/En
   Proceso→Cumplida, Cumplida/En Proceso→Pendiente (FR-010, FR-011, FR-012).
 
 ### `deleteTask(id)`
 
 - **Input**: `id` de tarea existente.
-- **Output**: `{ ok: true }` siempre que el `id` exista; elimina la tarea de
-  forma definitiva de la colección (FR-018).
+- **Output**: `{ ok: true }` si `id` existe y la tarea se elimina de forma
+  definitiva de la colección (FR-018); `{ ok: false, error: string }` si
+  `id` no corresponde a ninguna tarea existente.
 
 ### `getWelcomeCounts(tareas)`
 
