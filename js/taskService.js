@@ -87,3 +87,60 @@ export function getWelcomeCounts(tareas) {
     cumplidas: tareas.filter((tarea) => tarea.estado === "Cumplida").length,
   };
 }
+
+const CAMPOS_EDITABLES = ["descripcion", "fechaNecesidad", "urgencia", "observaciones", "tiempoEstimado"];
+
+export function updateTask(tareas, id, cambios) {
+  const tarea = tareas.find((t) => t.id === id);
+  if (!tarea) {
+    return { ok: false, error: "No se encontró la tarea." };
+  }
+
+  const validacion = validateTaskFields({
+    descripcion: cambios.descripcion ?? tarea.descripcion,
+    fechaNecesidad: cambios.fechaNecesidad ?? tarea.fechaNecesidad,
+  });
+  if (!validacion.ok) return validacion;
+
+  for (const campo of CAMPOS_EDITABLES) {
+    if (typeof cambios[campo] !== "string") continue;
+    tarea[campo] = campo === "descripcion" || campo === "observaciones" || campo === "tiempoEstimado"
+      ? cambios[campo].trim()
+      : cambios[campo];
+  }
+
+  return { ok: true, tarea };
+}
+
+const TRANSICIONES_VALIDAS = {
+  Pendiente: ["En Proceso", "Cumplida"],
+  "En Proceso": ["Cumplida", "Pendiente"],
+  Cumplida: ["Pendiente"],
+};
+
+export function getValidNextStates(estado) {
+  return TRANSICIONES_VALIDAS[estado] ?? [];
+}
+
+export function changeTaskStatus(tareas, id, nuevoEstado) {
+  const tarea = tareas.find((t) => t.id === id);
+  if (!tarea) {
+    return { ok: false, error: "No se encontró la tarea." };
+  }
+
+  if (!getValidNextStates(tarea.estado).includes(nuevoEstado)) {
+    return { ok: false, error: `No se puede cambiar de "${tarea.estado}" a "${nuevoEstado}".` };
+  }
+
+  tarea.estado = nuevoEstado;
+  return { ok: true, tarea };
+}
+
+export function deleteTask(tareas, id) {
+  const index = tareas.findIndex((t) => t.id === id);
+  if (index === -1) {
+    return { ok: false, error: "No se encontró la tarea." };
+  }
+  tareas.splice(index, 1);
+  return { ok: true };
+}

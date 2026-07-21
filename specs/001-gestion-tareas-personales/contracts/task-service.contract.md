@@ -36,32 +36,44 @@ que ambas puedan implementarse y probarse de forma independiente.
   `urgencia` obligatoria (FR-002, FR-003, FR-004, FR-022). Genera `id` nuevo
   y `estado: "Pendiente"`.
 
-### `updateTask(id, cambios)`
+### `updateTask(tareas, id, cambios)`
 
-- **Input**: `id` de una tarea existente, `cambios` parcial con cualquier
-  campo editable (`descripcion`, `fechaNecesidad`, `urgencia`,
-  `observaciones`, `tiempoEstimado`) (FR-013..FR-017).
+- **Input**: `tareas` (`Array<Tarea>`, la colección completa donde buscar),
+  `id` de una tarea existente, `cambios` parcial con cualquier campo
+  editable (`descripcion`, `fechaNecesidad`, `urgencia`, `observaciones`,
+  `tiempoEstimado`) (FR-013..FR-017).
 - **Output**: `{ ok: true, tarea: Tarea }` o `{ ok: false, error: string }`
   si el resultado deja de cumplir las validaciones obligatorias (FR-022) o si
   `id` no corresponde a ninguna tarea existente.
-- **Contrato**: no permite cambiar `id` ni `estado` (el estado se cambia
-  exclusivamente vía `changeTaskStatus`).
+- **Contrato**: modifica la tarea encontrada en `tareas` in-place (no permite
+  cambiar `id` ni `estado`; el estado se cambia exclusivamente vía
+  `changeTaskStatus`). El llamador es responsable de persistir con
+  `taskStore.saveTasks(tareas)` luego de una llamada exitosa.
 
-### `changeTaskStatus(id, nuevoEstado)`
+### `changeTaskStatus(tareas, id, nuevoEstado)`
 
-- **Input**: `id` de tarea existente, `nuevoEstado` en
-  `["Pendiente", "En Proceso", "Cumplida"]`.
+- **Input**: `tareas` (`Array<Tarea>`), `id` de tarea existente,
+  `nuevoEstado` en `["Pendiente", "En Proceso", "Cumplida"]`.
 - **Output**: `{ ok: true, tarea: Tarea }` o `{ ok: false, error: string }`
   si la transición no está permitida (data-model.md § Transiciones) o si
   `id` no corresponde a ninguna tarea existente.
 - **Transiciones permitidas**: Pendiente→En Proceso, Pendiente/En
   Proceso→Cumplida, Cumplida/En Proceso→Pendiente (FR-010, FR-011, FR-012).
+- **Contrato**: modifica la tarea in-place, igual que `updateTask`.
 
-### `deleteTask(id)`
+### `getValidNextStates(estado)`
 
-- **Input**: `id` de tarea existente.
+- **Input**: `estado` actual (`"Pendiente" | "En Proceso" | "Cumplida"`).
+- **Output**: `Array<string>` con los estados a los que se puede transicionar
+  desde `estado`, según data-model.md § Transiciones. Usada por
+  `taskDetailView.js` para mostrar solo los controles de cambio de estado
+  válidos.
+
+### `deleteTask(tareas, id)`
+
+- **Input**: `tareas` (`Array<Tarea>`), `id` de tarea existente.
 - **Output**: `{ ok: true }` si `id` existe y la tarea se elimina de forma
-  definitiva de la colección (FR-018); `{ ok: false, error: string }` si
+  definitiva de `tareas` (in-place, FR-018); `{ ok: false, error: string }` si
   `id` no corresponde a ninguna tarea existente.
 
 ### `getWelcomeCounts(tareas)`

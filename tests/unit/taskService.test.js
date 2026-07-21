@@ -7,6 +7,10 @@ import {
   getAllOpenTasks,
   getCompletedTasks,
   getWelcomeCounts,
+  updateTask,
+  changeTaskStatus,
+  getValidNextStates,
+  deleteTask,
 } from "../../js/taskService.js";
 
 function tarea(overrides) {
@@ -139,4 +143,59 @@ test("getWelcomeCounts cuenta correctamente cada estado", () => {
   ];
 
   assert.deepEqual(getWelcomeCounts(tareas), { pendientes: 2, enProceso: 1, cumplidas: 1 });
+});
+
+test("updateTask modifica los campos editables de una tarea existente", () => {
+  const tareas = [tarea({ id: "x", descripcion: "Original" })];
+  const resultado = updateTask(tareas, "x", { descripcion: "Actualizada", observaciones: "nota" });
+
+  assert.equal(resultado.ok, true);
+  assert.equal(tareas[0].descripcion, "Actualizada");
+  assert.equal(tareas[0].observaciones, "nota");
+});
+
+test("updateTask rechaza dejar la descripción o la fecha de necesidad vacías", () => {
+  const tareas = [tarea({ id: "x" })];
+  assert.equal(updateTask(tareas, "x", { descripcion: "" }).ok, false);
+  assert.equal(updateTask(tareas, "x", { fechaNecesidad: "" }).ok, false);
+});
+
+test("updateTask devuelve error si el id no existe", () => {
+  const resultado = updateTask([], "no-existe", { descripcion: "algo" });
+  assert.equal(resultado.ok, false);
+});
+
+test("getValidNextStates refleja las transiciones de data-model.md", () => {
+  assert.deepEqual(getValidNextStates("Pendiente"), ["En Proceso", "Cumplida"]);
+  assert.deepEqual(getValidNextStates("En Proceso"), ["Cumplida", "Pendiente"]);
+  assert.deepEqual(getValidNextStates("Cumplida"), ["Pendiente"]);
+});
+
+test("changeTaskStatus permite las transiciones válidas y rechaza las inválidas", () => {
+  const tareas = [tarea({ id: "x", estado: "Pendiente" })];
+
+  const invalida = changeTaskStatus(tareas, "x", "Cumplida");
+  assert.equal(invalida.ok, true);
+  assert.equal(tareas[0].estado, "Cumplida");
+
+  const directoInvalido = changeTaskStatus(tareas, "x", "En Proceso");
+  assert.equal(directoInvalido.ok, false);
+});
+
+test("changeTaskStatus devuelve error si el id no existe", () => {
+  const resultado = changeTaskStatus([], "no-existe", "Pendiente");
+  assert.equal(resultado.ok, false);
+});
+
+test("deleteTask elimina la tarea de la colección", () => {
+  const tareas = [tarea({ id: "x" }), tarea({ id: "y" })];
+  const resultado = deleteTask(tareas, "x");
+
+  assert.equal(resultado.ok, true);
+  assert.deepEqual(tareas.map((t) => t.id), ["y"]);
+});
+
+test("deleteTask devuelve error si el id no existe", () => {
+  const resultado = deleteTask([], "no-existe");
+  assert.equal(resultado.ok, false);
 });

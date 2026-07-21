@@ -6,6 +6,10 @@ import {
   getAllOpenTasks,
   getCompletedTasks,
   getWelcomeCounts,
+  updateTask,
+  changeTaskStatus,
+  deleteTask,
+  getValidNextStates,
 } from "./taskService.js";
 import { renderTaskList } from "./views/taskListView.js";
 import { renderTaskDetail } from "./views/taskDetailView.js";
@@ -109,8 +113,37 @@ function navigate(vista) {
 function openDetail(id) {
   const tarea = state.tareas.find((t) => t.id === id);
   if (!tarea) return;
+
   detailContainer.hidden = false;
-  renderTaskDetail(detailContainer, tarea, closeDetail);
+  renderTaskDetail(detailContainer, tarea, {
+    validNextStates: getValidNextStates(tarea.estado),
+    onSave: (datos) => {
+      const resultado = updateTask(state.tareas, id, datos);
+      if (resultado.ok) {
+        saveTasks(state.tareas);
+        render();
+        openDetail(id);
+      }
+      return resultado;
+    },
+    onChangeStatus: (nuevoEstado) => {
+      const resultado = changeTaskStatus(state.tareas, id, nuevoEstado);
+      if (resultado.ok) {
+        saveTasks(state.tareas);
+        render();
+        openDetail(id);
+      }
+    },
+    onDelete: () => {
+      const resultado = deleteTask(state.tareas, id);
+      if (resultado.ok) {
+        saveTasks(state.tareas);
+        closeDetail();
+        render();
+      }
+    },
+    onClose: closeDetail,
+  });
 }
 
 function closeDetail() {

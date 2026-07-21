@@ -97,10 +97,10 @@ Proyecto único (frontend-only, sin backend), según `plan.md § Project Structu
 
 ### Implementation for User Story 3
 
-- [ ] T018 [P] [US3] Implementar `updateTask(id, cambios)`, `changeTaskStatus(id, nuevoEstado)` y `deleteTask(id)` en `js/taskService.js`, reutilizando `validateTaskFields` en `updateTask`, validando las transiciones de estado permitidas de data-model.md § Transiciones, y devolviendo `{ ok: false, error: string }` en las tres cuando `id` no corresponde a ninguna tarea existente (FR-010, FR-011, FR-012, FR-013, FR-014, FR-015, FR-016, FR-017, FR-018, FR-022; contracts/task-service.contract.md)
-- [ ] T019 [P] [US3] Extender `js/views/taskDetailView.js` a modo editable: campos editables, controles de cambio de estado (incluyendo reabrir) y botón de eliminar (FR-028)
-- [ ] T020 [US3] En `js/app.js`, conectar guardar edición, cambiar estado y eliminar desde `taskDetailView`, persistiendo con `taskStore.saveTasks` y refrescando la vista activa y los contadores (depende de T018, T019)
-- [ ] T021 [P] [US3] Escribir pruebas unitarias de `updateTask`/`changeTaskStatus`/`deleteTask` en `tests/unit/taskService.test.js` (transiciones válidas e inválidas, validación al editar, eliminación)
+- [X] T018 [P] [US3] Implementar `updateTask(id, cambios)`, `changeTaskStatus(id, nuevoEstado)` y `deleteTask(id)` en `js/taskService.js`, reutilizando `validateTaskFields` en `updateTask`, validando las transiciones de estado permitidas de data-model.md § Transiciones, y devolviendo `{ ok: false, error: string }` en las tres cuando `id` no corresponde a ninguna tarea existente (FR-010, FR-011, FR-012, FR-013, FR-014, FR-015, FR-016, FR-017, FR-018, FR-022; contracts/task-service.contract.md)
+- [X] T019 [P] [US3] Extender `js/views/taskDetailView.js` a modo editable: campos editables, controles de cambio de estado (incluyendo reabrir) y botón de eliminar (FR-028)
+- [X] T020 [US3] En `js/app.js`, conectar guardar edición, cambiar estado y eliminar desde `taskDetailView`, persistiendo con `taskStore.saveTasks` y refrescando la vista activa y los contadores (depende de T018, T019)
+- [X] T021 [P] [US3] Escribir pruebas unitarias de `updateTask`/`changeTaskStatus`/`deleteTask` en `tests/unit/taskService.test.js` (transiciones válidas e inválidas, validación al editar, eliminación)
 
 **Checkpoint**: Las tres historias de usuario funcionando de forma independiente y en conjunto.
 
