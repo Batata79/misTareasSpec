@@ -1,0 +1,27 @@
+/* Reset mínimo */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1a1a1a;
+  background: #fafafa;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Layout base, mobile-first */
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1rem;
+}

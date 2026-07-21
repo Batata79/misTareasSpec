@@ -30,9 +30,9 @@ Proyecto único (frontend-only, sin backend), según `plan.md § Project Structu
 
 **Purpose**: Inicialización del proyecto (sin dependencias externas — Constitución §III)
 
-- [ ] T001 Crear la estructura de carpetas del proyecto (`css/`, `js/`, `js/views/`, `tests/unit/`) según `plan.md § Project Structure`
-- [ ] T002 [P] Crear el esqueleto de `index.html` (doctype, meta viewport, link a `css/styles.css`, `<script type="module" src="js/app.js">`)
-- [ ] T003 [P] Crear `css/styles.css` con un reset mínimo y layout base mobile-first (Constitución §VIII)
+- [X] T001 Crear la estructura de carpetas del proyecto (`css/`, `js/`, `js/views/`, `tests/unit/`) según `plan.md § Project Structure`
+- [X] T002 [P] Crear el esqueleto de `index.html` (doctype, meta viewport, link a `css/styles.css`, `<script type="module" src="js/app.js">`)
+- [X] T003 [P] Crear `css/styles.css` con un reset mínimo y layout base mobile-first (Constitución §VIII)
 
 **Checkpoint**: Estructura base creada, la página carga sin errores en el navegador.
 
@@ -44,9 +44,9 @@ Proyecto único (frontend-only, sin backend), según `plan.md § Project Structu
 
 **⚠️ CRITICAL**: Ninguna historia de usuario puede empezar hasta completar esta fase
 
-- [ ] T004 [P] Implementar `loadTasks()` y `saveTasks(tareas)` en `js/taskStore.js`, leyendo/escribiendo la clave `misTareas.tareas` de Local Storage y devolviendo `[]` si el contenido no es JSON válido (FR-021; data-model.md, research.md §3, contracts/task-service.contract.md)
-- [ ] T005 [P] Implementar en `js/taskService.js` los helpers compartidos `validateTaskFields(datos)` (descripción no vacía, fecha de necesidad ISO válida — FR-002, FR-003, FR-022), `getTodayIso()` y `compareIsoDates(a, b)` (research.md §4, §5)
-- [ ] T006 Implementar el bootstrap de `js/app.js`: al cargar la página, llama a `taskStore.loadTasks()` y guarda el array de tareas como estado en memoria de la app (sin renderizar todavía; depende de T004)
+- [X] T004 [P] Implementar `loadTasks()` y `saveTasks(tareas)` en `js/taskStore.js`, leyendo/escribiendo la clave `misTareas.tareas` de Local Storage y devolviendo `[]` si el contenido no es JSON válido (FR-021; data-model.md, research.md §3, contracts/task-service.contract.md)
+- [X] T005 [P] Implementar en `js/taskService.js` los helpers compartidos `validateTaskFields(datos)` (descripción no vacía, fecha de necesidad ISO válida — FR-002, FR-003, FR-022), `getTodayIso()` y `compareIsoDates(a, b)` (research.md §4, §5)
+- [X] T006 Implementar el bootstrap de `js/app.js`: al cargar la página, llama a `taskStore.loadTasks()` y guarda el array de tareas como estado en memoria de la app (sin renderizar todavía; depende de T004)
 
 **Checkpoint**: Base de datos local (Local Storage) y helpers compartidos listos — las historias de usuario pueden comenzar.
 
